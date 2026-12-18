@@ -16,7 +16,22 @@ function adminOnly(req,res,next){if(!req.isAdmin)return fail(res,403,"Admin acce
 async function getUser(uid){const s=await db.collection("users").doc(uid).get();return s.exists?s.data():{uid,displayName:"Player",gameName:"",gameUid:"",totalPoints:0,totalKills:0,totalWins:0,matchesPlayed:0}}
 async function recalc(uid){const snap=await db.collection("results").where("playerUid","==",uid).get();let points=0,kills=0,wins=0,matches=new Set();snap.forEach(d=>{const r=d.data();points+=Number(r.points||0);kills+=Number(r.kills||0);if(r.winner)wins++;matches.add(r.matchId)});await db.collection("users").doc(uid).set({totalPoints:points,totalKills:kills,totalWins:wins,matchesPlayed:matches.size,updatedAt:now()},{merge:true})}
 async function getMatch(id){const s=await db.collection("matches").doc(id).get();return s.exists?{id:s.id,...s.data()}:null}
-app.get("/api/health",(req,res)=>res.json({ok:true,service:"void-valkyrus-api"}));
+app.get("/api/health",async(req,res)=>{
+  try {
+    await db.collection("health").doc("connection").get();
+    res.json({
+      ok:true,
+      service:"void-valkyrus-api",
+      firestore:"connected"
+    });
+  } catch(error) {
+    console.error("Firestore health check failed:",error);
+    res.status(503).json({
+      ok:false,
+      firestore:"disconnected"
+    });
+  }
+});
 app.get("/api/matches",async(req,res)=>{try{const s=await db.collection("matches").orderBy("startAt","desc").limit(100).get();res.json({matches:s.docs.map(d=>({id:d.id,...d.data(),credentials:undefined}))})}catch(e){fail(res,500,e.message)}});
 app.get("/api/announcements",async(req,res)=>{try{const s=await db.collection("announcements").orderBy("createdAt","desc").limit(50).get();res.json({announcements:s.docs.map(d=>({id:d.id,...d.data()}))})}catch(e){fail(res,500,e.message)}});
 app.get("/api/leaderboard",async(req,res)=>{try{const s=await db.collection("users").orderBy("totalPoints","desc").limit(100).get();res.json({players:s.docs.map(d=>({uid:d.id,...d.data()}))})}catch(e){fail(res,500,e.message)}});
