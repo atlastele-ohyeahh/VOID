@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b13">
+  <title>VOID VALKYRUS — Free Fire Esports</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">V</span><span>VOID <b>VALKYRUS</b><small>FREE FIRE ESPORTS</small></span></a>
+      <nav>
+        <a href="#home" data-nav="home">⌂ <span>Overview</span></a>
+        <a href="#matches" data-nav="matches">▣ <span>Custom matches</span></a>
+        <a href="#leaderboard" data-nav="leaderboard">♛ <span>Leaderboard</span></a>
+        <a href="#players" data-nav="players">◉ <span>Players</span></a>
+        <a href="#social" data-nav="social">♧ <span>Friends & duels</span></a>
+        <a href="#announcements" data-nav="announcements">◈ <span>Announcements</span></a>
+        <a href="#profile" data-nav="profile">◎ <span>My profile</span></a>
+        <a href="#admin" data-nav="admin" class="admin-only hidden">⚙ <span>Admin panel</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini" id="userMini"><div class="avatar">?</div><div><b>Guest</b><small>Not signed in</small></div></div>
+        <button class="btn btn-quiet full hidden" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+        <div><span class="eyebrow">COMPETITIVE COMMUNITY</span><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="status-dot">● SYSTEM ONLINE</span><button class="btn btn-primary" id="authOpen">Login / Register</button></div>
+      </header>
+      <div id="notice" class="notice hidden"></div>
+      <section id="view" class="view"><div class="loading">Loading VOID VALKYRUS…</div></section>
+      <footer>VOID VALKYRUS <span>•</span> Free Fire community platform</footer>
+    </main>
+  </div>
+
+  <dialog id="authDialog" class="modal">
+    <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="eyebrow">PLAYER ACCESS</div><h2 id="authTitle">Welcome back</h2>
+    <p class="muted">Sign in or create your player account.</p>
+    <form id="authForm" class="stack">
+      <label>Email<input type="email" id="authEmail" required autocomplete="email"></label>
+      <label>Password<input type="password" id="authPassword" required minlength="6" autocomplete="current-password"></label>
+      <div id="registerFields" class="stack hidden">
+        <label>Display name<input id="displayName" maxlength="24" placeholder="Your name"></label>
+        <label>Free Fire username<input id="gameName" maxlength="24" placeholder="In-game name"></label>
+        <label>Free Fire UID<input id="gameUid" inputmode="numeric" maxlength="24" placeholder="Your numeric UID"></label>
+      </div>
+      <button class="btn btn-primary full" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <button class="text-btn" id="authSwitch">New here? Create an account</button>
+  </dialog>
+
+  <dialog id="genericDialog" class="modal wide"><button class="modal-close" id="genericClose">×</button><div id="genericContent"></div></dialog>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
