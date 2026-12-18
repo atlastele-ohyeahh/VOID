@@ -1,7 +1,7 @@
 // Replace these values with your Firebase Web App configuration.
 // Firebase web config is public by design; security must be enforced by Firebase Auth + backend.
 window.APP_CONFIG = {
-  API_BASE: "https://YOUR-RAILWAY-SERVICE.up.railway.app",
+  API_BASE: "void-production-194489d6.up.railway.app",
   BASE_PATH: "/",
   FIREBASE: {
     apiKey: "AIzaSyDe6Iz3oOTulX8HGgb0Q2FrzwYzmQQ1aRY",
